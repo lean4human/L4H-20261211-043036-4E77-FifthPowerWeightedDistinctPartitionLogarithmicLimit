@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the finite interval is empty and the degree zero coefficient of the empty product is one, as in the OEIS offset and term list.",
+      "clause": "coefficient-definition",
+      "conclusion": "The degree indexed coefficient in the product from one through the index equals the corresponding coefficient of the source formal infinite product.",
+      "definitions": "Choosing the nonconstant term selects a part once and contributes its fifth power. The degree of a product of selected terms is the total of the distinct parts.",
+      "dependencies": "The target uses Mathlib finite products over closed natural intervals and ordinary polynomials with natural coefficients.",
+      "hypotheses": "Local finiteness holds because each factor has constant term one and its other term has degree equal to the positive factor index.",
+      "nonvacuity": "For every positive index the singleton partition consisting of that index contributes its positive fifth power to the coefficient.",
+      "quantifiers": "The degree is specified for each natural index. The source product ranges over every positive integer part, with the exponent fixed at five.",
+      "scope_and_credit": "The OEIS entry name supplies the fifth power product and Kotěšovec is credited in the author block for the sequence entry from December 2015.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the cutoff retains the empty product and gives coefficient one. At one the single allowed factor gives coefficient one as well.",
+      "clause": "domain-and-truncation",
+      "conclusion": "Factors above the index contribute only their unit constant terms in the required range of degrees, so the finite expression produces the designated coefficient.",
+      "definitions": "The finite closed interval includes the factor with index equal to the coefficient degree. The coefficient is then cast to a real number before taking its natural logarithm.",
+      "dependencies": "The target expresses the natural index, polynomial coefficient, real cast and natural logarithm with Mathlib objects.",
+      "hypotheses": "The cutoff follows from positive factor indices. The logarithm is interpreted using the natural base, and the source places no additional hypotheses on the sequence.",
+      "nonvacuity": "Both the zero coefficient and each positive index coefficient are strictly positive by the empty product and singleton contributions respectively.",
+      "quantifiers": "The coefficient index ranges over every natural number. The cutoff for each of these indices preserves all factors that can contribute at that degree.",
+      "scope_and_credit": "The assumptions explain the entry name and zero offset of OEIS A265842. They also specify natural logarithms for the ratio in Kotěšovec’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean uses total real operations at index zero. The coefficient remains positive and the denominator is positive for every index at least four, so the quotient agrees with its usual real interpretation on that tail.",
+      "clause": "logarithmic-ratio-limit",
+      "conclusion": "Tendsto to the real neighborhood filter of one states that the quotient tends to one, which is the direction of the source asymptotic equivalence.",
+      "definitions": "The numerator is the real natural logarithm of the coefficient. The denominator multiplies five by the square root of half the index and by the difference between the logarithm of twice the index and two.",
+      "dependencies": "Mathlib supplies the real operations, the natural at top filter and the real neighborhood filter. The cited upstream theorem supports the separate proof submission.",
+      "hypotheses": "The sequence is fixed by its generating product and the exponent is five. The conjecture assumes no lower bound beyond the eventual tail inherent in a limit.",
+      "nonvacuity": "The at top filter on the naturals has a nonempty unbounded tail and the denominator tends to positive infinity, so the limit constrains the actual coefficients.",
+      "quantifiers": "The limit uses the natural at top filter, so the quantified tail includes all sufficiently large natural indices.",
+      "scope_and_credit": "The signed second formula entry gives the complete conjecture and credits Václav Kotěšovec on December 27, 2020. Trureturing supplies the later Lean proof of this same fifth power case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9379e08f0658e980e8df61b6438fbe9ce88a5ee6bbbdc5a721725f9a46cf8e7c",
+  "repository": "lean4human/L4H-20261211-043036-4E77-FifthPowerWeightedDistinctPartitionLogarithmicLimit",
+  "reviewer_operation": "site-review-N4llyAbWhFxdQ-Kx3Rwqc5Tn6F7WOmOzYPT0lNg8Pb4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry name, offset, and second formula item jointly specify the entire fifth power conjecture and its natural index domain. The frozen manuscript preserves the coefficient definition, the initial term, the full natural index limit and the exact real denominator. The first formula item is an alternate expression for the same generating function. The source attributes the conjecture to Václav Kotěšovec, and the later Trureturing theorem proves the frozen proposition.",
+  "source_digest": "09b19ad60962c60d4a10f63d176516c2fc2207011faaeba731e8a4f9ac96190b",
+  "target_id": "proposition"
+}
