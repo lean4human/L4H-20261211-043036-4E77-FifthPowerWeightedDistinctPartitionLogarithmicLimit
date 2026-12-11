@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the sequence by the formal generating product\n$$\na(n)=[x^n]\\prod_{k\\ge 1}(1+k^5x^k),\\qquad n\\in\\mathbb{Z}_{\\ge 0}.\n$$",
+      "id": "coefficient-definition",
+      "lean_fragment": "(((∏ k ∈ Finset.Icc 1 n,\n          (1 + Polynomial.C (k ^ 5) * Polynomial.X ^ k : Polynomial ℕ)).coeff n) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient sequence is indexed by all nonnegative integers, with $a(0)=1$. For each $n$, factors with $k>n$ do not affect the coefficient of $x^n$. Here $\\log$ is the natural logarithm.",
+      "id": "domain-and-truncation",
+      "lean_fragment": "(fun n : ℕ =>\n      Real.log\n        (((∏ k ∈ Finset.Icc 1 n,\n          (1 + Polynomial.C (k ^ 5) * Polynomial.X ^ k : Polynomial ℕ)).coeff n) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following limit holds as the integer index tends to infinity through all nonnegative integers.\n$$\n\\lim_{n\\to\\infty}\\frac{\\log a(n)}{5\\sqrt{n/2}\\,\\bigl(\\log(2n)-2\\bigr)}=1.\n$$",
+      "id": "logarithmic-ratio-limit",
+      "lean_fragment": "  Filter.Tendsto\n    (fun n : ℕ =>\n      Real.log\n        (((∏ k ∈ Finset.Icc 1 n,\n          (1 + Polynomial.C (k ^ 5) * Polynomial.X ^ k : Polynomial ℕ)).coeff n) : ℝ) /\n        (5 * Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33f506d4e0dfa2d8cddd6ff6585f166a17335e8f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement extracts the generating product coefficient from the finite product through the index and states the ratio limit along every natural index. The normalization uses five times the square root of half the index times the difference between the natural logarithm of twice the index and two.",
+      "credit": "Václav Kotěšovec created OEIS entry A265842 in 2015 and stated the conjecture in its formula section on December 27, 2020. The Trureturing team provided the Lean proof.",
+      "motivation": "The conjecture asks for the leading logarithmic growth of the total weight of partitions into distinct positive parts when each part carries its fifth power as a weight.",
+      "statement": "Define the sequence by the formal generating product\n$$\na(n)=[x^n]\\prod_{k\\ge 1}(1+k^5x^k),\\qquad n\\in\\mathbb{Z}_{\\ge 0}.\n$$\nProve that the following limit holds as the integer index tends to infinity through all nonnegative integers.\n$$\n\\lim_{n\\to\\infty}\\frac{\\log a(n)}{5\\sqrt{n/2}\\,\\bigl(\\log(2n)-2\\bigr)}=1.\n$$",
+      "title": "Kotěšovec’s logarithmic asymptotic conjecture for fifth-power weighted distinct partitions"
+    },
+    "zh": {
+      "contribution": "形式化用乘到当前下标的有限乘积抽取系数，并陈述比值沿全体自然数下标趋于一。归一化因子是五乘下标一半的平方根，再乘以两倍下标的自然对数减二所得的差。",
+      "credit": "Václav Kotěšovec 于 2015 年创建整数数列在线百科全书条目 A265842，并于 2020 年 12 月 27 日在公式栏提出这一猜想。Trureturing 团队给出了 Lean 证明。",
+      "motivation": "每个正整数部分以其五次幂为权重。猜想询问互异分拆的总权重取自然对数后的主阶增长。",
+      "statement": "由下列形式生成函数定义数列\n$$\na(n)=[x^n]\\prod_{k\\ge 1}(1+k^5x^k),\\qquad n\\in\\mathbb{Z}_{\\ge 0}.\n$$\n证明当下标沿全体非负整数趋于无穷时，下列极限成立。\n$$\n\\lim_{n\\to\\infty}\\frac{\\log a(n)}{5\\sqrt{n/2}\\,\\bigl(\\log(2n)-2\\bigr)}=1.\n$$",
+      "title": "Kotěšovec 关于五次幂加权互异分拆的对数渐近猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043036-4E77-FifthPowerWeightedDistinctPartitionLogarithmicLimit",
+  "review_scope": {
+    "boundary_cases": "The empty product gives coefficient one at zero. The denominator is positive from index four onward, where the Lean quotient has the ordinary real interpretation required for the limit.",
+    "correspondence": {
+      "conclusion": "The numerator is the natural logarithm of the coefficient and the denominator reproduces the source normalization. The ratio converges to one as the natural index increases.",
+      "correspondence": "The entry name and offset match the finite coefficient definition and natural domain. The signed asymptotic formula matches the real quotient and its limit in the frozen proposition.",
+      "definitions": "The degree indexed coefficient of the locally finite product agrees with the finite coefficient used in Lean. Each positive part contributes its fifth power and can be chosen once.",
+      "hypotheses": "The source covers every natural coefficient index with exponent fixed at five. The frozen target assumes no extra restriction or subsequence.",
+      "reviewer": "site-review-N4llyAbWhFxdQ-Kx3Rwqc5Tn6F7WOmOzYPT0lNg8Pb4",
+      "scope": "The review covers the exact fifth power conjecture stated in A265842. The positive integer exponent theorem supplies its proof by specialization.",
+      "source_statement": "OEIS entry A265842 supplies the sequence in its entry name and offset, then gives the signed conjecture in the second item of its formula section."
+    },
+    "dependencies": "The proposition needs only Mathlib. The separate proof cites the fixed Trureturing fifth power theorem, which specializes the theorem for fixed positive natural exponents.",
+    "domains": "Positive natural factor indices determine polynomial degrees, natural numbers hold coefficients, and real numbers carry the logarithms, square root, quotient and limiting value.",
+    "nonvacuity": "The singleton part supplies a positive summand at each positive index and the natural at top filter examines a nonempty unbounded tail.",
+    "preparer": "site-publication-33f506d4e0dfa2d8cddd6ff6585f166a17335e8f",
+    "reviewer": "site-review-N4llyAbWhFxdQ-Kx3Rwqc5Tn6F7WOmOzYPT0lNg8Pb4",
+    "source_sha256": "09b19ad60962c60d4a10f63d176516c2fc2207011faaeba731e8a4f9ac96190b",
+    "target_digest": "b07d6d4c9b5690a3b2346a09d5e7f2ff8762608fb0df7cc682d883d9e0ffb746"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "The second item in the formula section of OEIS entry A265842, dated December 27, 2020. The entry name and offset specify the coefficient sequence.",
+    "path": "README.md",
+    "prior_credit": "Václav Kotěšovec created the sequence entry in 2015 and proposed this logarithmic limit in 2020. The TruReTuring team supplied the Lean proof recorded in the second reference.",
+    "revision": "33f506d4e0dfa2d8cddd6ff6585f166a17335e8f",
+    "sha256": "09b19ad60962c60d4a10f63d176516c2fc2207011faaeba731e8a4f9ac96190b"
+  },
+  "source_digest": "09b19ad60962c60d4a10f63d176516c2fc2207011faaeba731e8a4f9ac96190b",
+  "sources": {
+    "README.md": {
+      "sha256": "09b19ad60962c60d4a10f63d176516c2fc2207011faaeba731e8a4f9ac96190b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      Real.log\n        (((∏ k ∈ Finset.Icc 1 n,\n          (1 + Polynomial.C (k ^ 5) * Polynomial.X ^ k : Polynomial ℕ)).coeff n) : ℝ) /\n        (5 * Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "b07d6d4c9b5690a3b2346a09d5e7f2ff8762608fb0df7cc682d883d9e0ffb746"
+  },
+  "target_id": "proposition"
+}
